@@ -1,10 +1,10 @@
 /**
- * Rebuilds the browser (IIFE/UMD-style) bundle `dist/pixi-ui.js` so that it is self-contained apart from
+ * Rebuilds the browser (IIFE/UMD-style) bundle `dist/jakehaitsma-pixi-ui.js` so that it is self-contained apart from
  * `pixi.js`: tweedle.js is bundled in instead of being expected as a `tweedle_js` global.
  *
  * `xs build` marks every entry of `dependencies` as external and offers no way to change that for the
  * browser bundle only, so this runs after it and overwrites the file. The ESM/CJS builds in `lib/` and
- * `dist/pixi-ui.mjs` are untouched and still list tweedle.js as a regular dependency.
+ * `dist/jakehaitsma-pixi-ui.mjs` are untouched and still list tweedle.js as a regular dependency.
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -18,7 +18,7 @@ const resolve = require('@rollup/plugin-node-resolve');
 const commonjs = require('@rollup/plugin-commonjs');
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-const file = 'dist/pixi-ui.js';
+const file = 'dist/jakehaitsma-pixi-ui.js';
 
 const banner = [
     '/*!',

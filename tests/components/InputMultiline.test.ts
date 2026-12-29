@@ -1,4 +1,4 @@
-import { Point } from 'pixi.js';
+import { BitmapText, Point } from 'pixi.js';
 import { Input } from '../../src/input';
 import { cleanup, createTestGraphics } from '../utils/components';
 
@@ -37,6 +37,25 @@ describe('Input multiline', () =>
 
         return event;
     };
+
+    it('keeps BitmapText on canvas before, during and after multiline editing', () =>
+    {
+        const input = create('first', { TextClass: BitmapText });
+        const field = (input as any).inputField;
+
+        expect(field).toBeInstanceOf(BitmapText);
+        expect(field.visible).toBe(true);
+        const native = start(input);
+
+        native.value = 'first\nsecond';
+        native.dispatchEvent(new Event('input'));
+        expect(field.visible).toBe(true);
+        expect(field.text).toBe(native.value);
+        native.blur();
+        expect(field.visible).toBe(true);
+        expect(field.text).toBe('first\nsecond');
+        expect(input.value).toBe(field.text);
+    });
 
     it('uses a textarea as the hidden field', () =>
     {

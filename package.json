@@ -1,13 +1,7 @@
 {
-    "name": "@pixi/ui",
-    "version": "2.4.1",
-    "description": "It is a library that contains commonly used UI components, that are extensible to allow them to be used in any project",
-    "homepage": "https://github.com/pixijs/ui",
-    "bugs": "https://github.com/pixijs/ui/issues",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/pixijs/ui.git"
-    },
+    "name": "@jakehaitsma/pixi-ui",
+    "version": "2.4.1-multiline.0",
+    "description": "Unofficial Pixi UI fork with multiline Input and BitmapText support",
     "license": "MIT",
     "author": "PixiJS Team",
     "sideEffects": false,
@@ -120,7 +114,6 @@
         "lint": "xs lint --max-warnings 0",
         "lint:fix": "xs lint --fix",
         "prepare": "husky install",
-        "release": "npm i && xs bump && npm run build && xs docs,publish,git-push",
         "serve": "xs serve",
         "storybook": "storybook dev -p 6006",
         "storybook:build": "storybook build --output-dir docs/storybook",
